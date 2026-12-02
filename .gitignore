@@ -1,0 +1,16 @@
+# Agent/session working artifacts
+.oc/
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs
+*.log
