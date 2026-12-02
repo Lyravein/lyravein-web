@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0a0a0a">
     <title>My Love 🤍</title>
 
-    <link rel="stylesheet" href="/Project/assets/css/script.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="/Project/assets/css/script.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script defer src="/Project/assets/js/script.js"></script>
 </head>
 <body>
 
@@ -16,75 +21,85 @@
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
 
-    <canvas id="stars"></canvas>
+    <button type="button" id="audioToggle" class="audio-toggle" hidden aria-pressed="false" aria-label="Matikan musik">🔊</button>
 
-    <section id="welcome" class="page active">
-        <div class="top">FOR MY LOVE</div>
-        <h1></h1>
-        <p>
-            Thank you for being here.<br>
-            You deserve all the good things in life.
-        </p>
-        <button id="startBtn">Continue</button>
-    </section>
+    <canvas id="stars" aria-hidden="true"></canvas>
 
-    <section id="gallery" class="page">
-        <h2>All About You</h2>
-        <div class="grid">
-            <div class="photo-wrapper">
-                <img src="img1.jpg" alt="Gallery Image 1">
-                <div class="caption">Beautiful moments ✨</div>
+    <main>
+        <section id="welcome" class="page active" aria-label="Welcome">
+            <div class="page-inner">
+                <div class="top">FOR MY LOVE</div>
+                <h1 aria-label="Happy Birthday, Sayang"></h1>
+                <p>
+                    Thank you for being here.<br>
+                    You deserve all the good things in life.
+                </p>
+                <button type="button" id="startBtn">Continue</button>
             </div>
-            <div class="photo-wrapper">
-                <img src="img2.jpg" alt="Gallery Image 2">
-                <div class="caption">Our first date ☕</div>
-            </div>
-            <div class="photo-wrapper">
-                <img src="img3.jpg" alt="Gallery Image 3">
-                <div class="caption">You look so pretty here 💖</div>
-            </div>
-            <div class="photo-wrapper">
-                <img src="img4.jpg" alt="Gallery Image 4">
-                <div class="caption">Always with you 🌻</div>
-            </div>
-        </div>
-        <button id="nextBtn">Next</button>
-    </section>
+        </section>
 
-    <section id="letter" class="page">
-        <h2>My Letter</h2>
-        <div class="letter">
-            <p>Happy Birthday ❤️</p>
-            <p>
-                Terima kasih sudah hadir dalam hidupku.<br>
-                Semoga semua impianmu tercapai,<br>
-                dan semoga kita bisa terus membuat<br>
-                kenangan indah bersama.
-            </p>
-            <p>Aku sayang kamu.</p>
-        </div>
-        <button id="finishBtn">Open Surprise</button>
-    </section>
-
-    <section id="finish" class="page">
-        <div class="sparkle"></div>
-        
-        <div id="giftBox" class="gift-box">
-            <div class="gift-icon">🎁</div>
-            <p>Tap to open</p>
-        </div>
-
-        <div id="surpriseContent" class="surprise-content" style="display: none;">
-            <div class="surprise-image">
-                <img src="surprise.jpg" alt="Surprise Photo">
+        <section id="gallery" class="page" aria-label="Gallery" inert>
+            <div class="page-inner">
+                <h2>All About You</h2>
+                <div class="grid">
+                    <div class="photo-wrapper">
+                        <img src="/Project/img1.jpg" alt="Gallery Image 1" width="800" height="600" loading="lazy">
+                        <div class="caption">Beautiful moments ✨</div>
+                    </div>
+                    <div class="photo-wrapper">
+                        <img src="/Project/img2.jpg" alt="Gallery Image 2" width="800" height="600" loading="lazy">
+                        <div class="caption">Our first date ☕</div>
+                    </div>
+                    <div class="photo-wrapper">
+                        <img src="/Project/img3.jpg" alt="Gallery Image 3" width="800" height="600" loading="lazy">
+                        <div class="caption">You look so pretty here 💖</div>
+                    </div>
+                    <div class="photo-wrapper">
+                        <img src="/Project/img4.jpg" alt="Gallery Image 4" width="900" height="900" loading="lazy">
+                        <div class="caption">Always with you 🌻</div>
+                    </div>
+                </div>
+                <button type="button" id="nextBtn">Next</button>
             </div>
-            <h1>Happy Birthday</h1>
-            <p>You deserve all the good things in life ✨</p>
-            <button onclick="location.reload()">Replay The Night</button>
-        </div>
-    </section>
+        </section>
 
-    <script src="/Project/assets/js/script.js"></script>
+        <section id="letter" class="page" aria-label="My Letter" inert>
+            <div class="page-inner">
+                <h2>My Letter</h2>
+                <div class="letter">
+                    <p>Happy Birthday ❤️</p>
+                    <p>
+                        Terima kasih sudah hadir dalam hidupku.<br>
+                        Semoga semua impianmu tercapai,<br>
+                        dan semoga kita bisa terus membuat<br>
+                        kenangan indah bersama.
+                    </p>
+                    <p>Aku sayang kamu.</p>
+                </div>
+                <button type="button" id="finishBtn">Open Surprise</button>
+            </div>
+        </section>
+
+        <section id="finish" class="page" aria-label="Surprise" inert>
+            <div class="sparkle" aria-hidden="true"></div>
+
+            <div class="page-inner">
+                <button type="button" id="giftBox" class="gift-box" aria-label="Buka kejutan">
+                    <span class="gift-icon" aria-hidden="true">🎁</span>
+                    <span class="gift-hint">Tap to open</span>
+                </button>
+
+                <div id="surpriseContent" class="surprise-content" hidden>
+                    <div class="surprise-image">
+                        <img src="/Project/surprise.jpg" alt="Surprise Photo" width="900" height="900" loading="lazy">
+                    </div>
+                    <h1>Happy Birthday</h1>
+                    <p>You deserve all the good things in life ✨</p>
+                    <button type="button" id="replayBtn">Replay The Night</button>
+                </div>
+            </div>
+        </section>
+    </main>
 
 </body>
 </html>
